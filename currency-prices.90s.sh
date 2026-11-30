@@ -13,7 +13,8 @@
 ## Parse API data for ticker price and use printf to strip limit value to two decimal places
 btc_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=BTC-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
 eth_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=ETH-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
-xmr_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=XMR-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
+#xmr_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=XMR-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
+xmr_price=$(printf "%'.2f\n" $(curl -s "https://api.kraken.com/0/public/Ticker?pair=XMRUSD" | /usr/bin/python3 -c "import sys, json; print(list(json.load(sys.stdin)['result'].values())[0]['c'][0])"))
 fil_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=FIL-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
 ada_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=ADA-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
 erg_price=$(printf "%'.2f\n" $(curl -s "https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=ERG-USDT" | /usr/bin/python3 -c "import sys, json; print(json.load(sys.stdin)['data']['price'])"))
